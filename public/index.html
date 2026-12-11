@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f5f4a">
+  <title>KETRAG</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Anmeldung -->
+  <section id="auth" class="screen" hidden>
+    <div class="auth-card">
+      <h1>KETRAG</h1>
+      <p class="sub">Hindernisse unterwegs erfassen</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-login" aria-selected="true">Anmelden</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false">Registrieren</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label class="reg-only" hidden>Name
+          <input name="name" autocomplete="name" maxlength="80">
+        </label>
+        <label>E-Mail
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Passwort
+          <input name="password" type="password" autocomplete="current-password" minlength="8" required>
+        </label>
+        <label class="reg-only invite-only" hidden>Einladungscode
+          <input name="invite" autocomplete="off">
+        </label>
+        <p class="error" id="auth-error" role="alert"></p>
+        <button class="primary" type="submit" id="auth-submit">Anmelden</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Karte -->
+  <section id="main" class="screen" hidden>
+    <header class="topbar">
+      <strong>KETRAG</strong>
+      <label class="switch" title="Eigene Spur aufzeichnen">
+        <input type="checkbox" id="track-toggle">
+        <span>Spur</span>
+      </label>
+      <button type="button" id="menu-btn" class="icon-btn" aria-label="Menü">☰</button>
+    </header>
+    <div id="map"></div>
+    <div id="gps-status" class="gps-status">Position wird gesucht …</div>
+    <button type="button" id="locate-btn" class="fab small" aria-label="Zu meiner Position">◎</button>
+    <button type="button" id="report-btn" class="fab primary">＋ Hindernis melden</button>
+
+    <div id="menu" class="sheet" hidden>
+      <p id="menu-user" class="muted"></p>
+      <label class="check"><input type="checkbox" id="hide-done"> Erledigte ausblenden</label>
+      <button type="button" id="clear-track">Meine Spur löschen</button>
+      <button type="button" id="logout">Abmelden</button>
+      <button type="button" class="close-sheet">Schliessen</button>
+    </div>
+
+    <form id="report-form" class="sheet" hidden>
+      <h2>Hindernis melden</h2>
+      <p class="muted" id="report-pos"></p>
+      <label>Art
+        <select name="category" id="category" required></select>
+      </label>
+      <label>Beschreibung
+        <textarea name="description" rows="3" maxlength="2000" placeholder="Was ist das Problem?"></textarea>
+      </label>
+      <label class="photo-label">Foto
+        <input type="file" name="photo" id="photo" accept="image/*" capture="environment">
+      </label>
+      <img id="photo-preview" alt="" hidden>
+      <p class="error" id="report-error" role="alert"></p>
+      <div class="row">
+        <button type="button" class="close-sheet">Abbrechen</button>
+        <button type="submit" class="primary" id="report-submit">Speichern</button>
+      </div>
+    </form>
+  </section>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
