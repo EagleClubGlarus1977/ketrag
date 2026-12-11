@@ -1,0 +1,31 @@
+{
+  "name": "ketrag",
+  "version": "1.0.0",
+  "description": "KETRAG – Hindernisse unterwegs auf der Karte erfassen",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EagleClubGlarus1977/ketrag.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/EagleClubGlarus1977/ketrag/issues"
+  },
+  "homepage": "https://github.com/EagleClubGlarus1977/ketrag#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "multer": "^2.5.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
